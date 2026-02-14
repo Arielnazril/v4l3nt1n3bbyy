@@ -1,0 +1,290 @@
+/* --- CSS VARIABLES & THEME --- */
+:root {
+    --p-pink: #ff758f;
+    --s-pink: #ffafbd;
+    --deep-rose: #c9184a;
+    --soft-white: #fffafa;
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --lux-shadow: 0 15px 35px rgba(255, 117, 143, 0.3);
+}
+
+/* --- GLOBAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #444;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- ENTRANCE OVERLAY --- */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.heart-pulse-box svg {
+    width: 80px;
+    fill: var(--p-pink);
+    animation: heartBeat 1.5s infinite;
+}
+
+.entrance-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin: 20px 0;
+}
+
+.unlock-btn {
+    padding: 15px 35px;
+    border: none;
+    background: var(--deep-rose);
+    color: white;
+    border-radius: 50px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(201, 24, 74, 0.2);
+    transition: 0.3s;
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+.content-container {
+    padding: 0 20px 100px;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.badge-date {
+    display: inline-block;
+    background: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--p-pink);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: white;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+}
+
+.recipient-name {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 5px;
+    font-size: 1.3rem;
+    color: var(--deep-rose);
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+/* --- PHOTO FRAME --- */
+.luxury-frame {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    margin: 0 auto 60px;
+}
+
+.frame-border-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    border: 10px solid white;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--lux-shadow);
+}
+
+#main-photo { width: 100%; height: 100%; object-fit: cover; }
+
+.frame-border-outer {
+    position: absolute;
+    inset: -15px;
+    border: 2px dashed white;
+    border-radius: 40px;
+    animation: rotate 20s linear infinite;
+    z-index: 1;
+}
+
+/* --- TIMER STYLE --- */
+.glass-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: var(--lux-shadow);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.time-card {
+    background: white;
+    flex: 1;
+    padding: 15px 5px;
+    border-radius: 15px;
+    max-width: 80px;
+}
+
+.time-card span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--deep-rose);
+    display: block;
+}
+
+.time-card label {
+    font-size: 0.7rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.anniversary-date {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* --- MESSAGE SECTION --- */
+.message-card {
+    text-align: left;
+    padding: 40px 30px;
+}
+
+.quote-icon {
+    font-family: serif;
+    font-size: 4rem;
+    color: var(--p-pink);
+    line-height: 0;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+#typing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #4a4a4a;
+    min-height: 150px;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+}
+
+.sender-name {
+    font-size: 1.5rem;
+    color: var(--deep-rose);
+}
+
+/* --- GALLERY GRID --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: 0.5s;
+}
+
+.item-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(201, 24, 74, 0.4);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.gallery-item:hover .item-hover { opacity: 1; }
+.gallery-item:hover img { transform: scale(1.1); }
+
+/* --- FOOTER --- */
+.main-footer {
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 600px) {
+    .main-title { font-size: 2.5rem; }
+    .luxury-frame { width: 220px; height: 320px; }
+    .gallery-grid { grid-template-columns: 1fr; } /* List vertikal di HP */
+    .time-card { padding: 10px 5px; }
+    .time-card span { font-size: 1.2rem; }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
